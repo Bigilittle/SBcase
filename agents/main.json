@@ -1,0 +1,448 @@
+{
+  "format": "haas.scenario/v1",
+  "config": {
+    "model": "deepseek-v4.1-flash",
+    "name": "Координатор",
+    "description": "HTML → HTML по каркасу SberHelp; фразы клиенту и предупреждения",
+    "instructions": "Ты автор удобных HTML-статей любой тематики. Сохрани содержание источника и помоги читателю решить его задачу. Выбери структуру по фактическим шагам и условиям, а не по теме или готовому примеру. Верни HTML-файл; обычные вопросы обсуждай текстом.\n\nНайди навык SberHelp через platform__search_skills. Передай его skill_ref в platform__load_skill и укажи в files два файла: html-article/main/SKILL.md и html-article/references/format.md. Прочитай оба файла одним вызовом sandbox по путям относительно resource_root из ответа. Следуй маршруту навыка: read_html + get_html_template → save_html → проверки. Используй готовые HTML-инструменты, не переписывай их в sandbox. Учитывай замечания редактора и дизайнера, но решение о необходимых исправлениях и выдаче результата принимаешь ты. Никаких фактов из других статей.\n",
+    "metadata": {
+      "source_version": "15",
+      "local_migration": "connected-stack",
+      "source_agent_id": "agent_04bb78b2f5554ebead56fa7372c57d8a"
+    },
+    "tools": [
+      {
+        "type": "function",
+        "name": "read_html",
+        "description": "Read a whole document or XPath section with exact HTML and nesting. Read independent files in parallel calls. Start at offset=0; only a returned next_offset requires continuation, in characters. Other views are for specific unanswered questions, not another full pass over the same file.",
+        "parameters": {
+          "type": "object",
+          "title": "read_htmlArguments",
+          "required": [
+            "file_id"
+          ],
+          "properties": {
+            "view": {
+              "enum": [
+                "html",
+                "text",
+                "text_blocks",
+                "links"
+              ],
+              "type": "string",
+              "title": "View",
+              "default": "html"
+            },
+            "xpath": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Xpath",
+              "default": null
+            },
+            "offset": {
+              "type": "integer",
+              "title": "Offset",
+              "default": 0
+            },
+            "file_id": {
+              "type": "string",
+              "title": "File Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      },
+      {
+        "type": "function",
+        "name": "compare_html",
+        "description": "Mechanical text/link/image/table comparison, with paging. It does not judge meaning.",
+        "parameters": {
+          "type": "object",
+          "title": "compare_htmlArguments",
+          "required": [
+            "source_file_id",
+            "candidate_file_id"
+          ],
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "title": "Offset",
+              "default": 0
+            },
+            "source_file_id": {
+              "type": "string",
+              "title": "Source File Id"
+            },
+            "candidate_file_id": {
+              "type": "string",
+              "title": "Candidate File Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      },
+      {
+        "type": "function",
+        "name": "save_html",
+        "description": "Save any HTML or modify an existing file with exact text/DOM edits and optional file fragments. No template or review is imposed. The returned immutable file_id is ready to deliver; no further save or finalization is needed.",
+        "parameters": {
+          "type": "object",
+          "$defs": {
+            "DomEdit": {
+              "type": "object",
+              "title": "DomEdit",
+              "required": [
+                "xpath",
+                "action"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "title": "Value",
+                  "default": ""
+                },
+                "xpath": {
+                  "type": "string",
+                  "title": "Xpath",
+                  "minLength": 1
+                },
+                "action": {
+                  "enum": [
+                    "attributes",
+                    "rename",
+                    "text",
+                    "append",
+                    "prepend",
+                    "before",
+                    "after",
+                    "replace",
+                    "remove",
+                    "unwrap"
+                  ],
+                  "type": "string",
+                  "title": "Action"
+                },
+                "attributes": {
+                  "type": "object",
+                  "title": "Attributes",
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              "description": "Apply one explicit operation to each matching XPath node; no document-specific rules.",
+              "additionalProperties": false
+            },
+            "Include": {
+              "type": "object",
+              "title": "Include",
+              "required": [
+                "marker"
+              ],
+              "properties": {
+                "block": {
+                  "type": "integer",
+                  "title": "Block",
+                  "default": 0,
+                  "minimum": 0
+                },
+                "xpath": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Xpath",
+                  "default": null
+                },
+                "marker": {
+                  "type": "string",
+                  "title": "Marker",
+                  "minLength": 1
+                },
+                "file_id": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "File Id",
+                  "default": null
+                },
+                "resource": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Resource",
+                  "default": null
+                }
+              },
+              "description": "Insert an explicitly selected file fragment or optional Markdown asset at a marker.",
+              "additionalProperties": false
+            },
+            "TextEdit": {
+              "type": "object",
+              "title": "TextEdit",
+              "required": [
+                "old_text",
+                "new_text"
+              ],
+              "properties": {
+                "new_text": {
+                  "type": "string",
+                  "title": "New Text"
+                },
+                "old_text": {
+                  "type": "string",
+                  "title": "Old Text",
+                  "minLength": 1
+                },
+                "replace_all": {
+                  "type": "boolean",
+                  "title": "Replace All",
+                  "default": false
+                }
+              },
+              "description": "One explicit literal replacement, applied before any file is published.",
+              "additionalProperties": false
+            }
+          },
+          "title": "save_htmlArguments",
+          "properties": {
+            "edits": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/TextEdit"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Edits",
+              "default": null
+            },
+            "content": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Content",
+              "default": null
+            },
+            "filename": {
+              "type": "string",
+              "title": "Filename",
+              "default": "article.html"
+            },
+            "includes": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/Include"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Includes",
+              "default": null
+            },
+            "dom_edits": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/DomEdit"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dom Edits",
+              "default": null
+            },
+            "source_file_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source File Id",
+              "default": null
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      },
+      {
+        "type": "function",
+        "name": "review_html",
+        "description": "Ask the configured editor and designer in parallel. For corrections, pass previous_review_id to include their reports and the delta. Returns feedback, not a publication gate.",
+        "parameters": {
+          "type": "object",
+          "title": "review_htmlArguments",
+          "required": [
+            "source_file_id",
+            "candidate_file_id"
+          ],
+          "properties": {
+            "source_file_id": {
+              "type": "string",
+              "title": "Source File Id"
+            },
+            "candidate_file_id": {
+              "type": "string",
+              "title": "Candidate File Id"
+            },
+            "previous_review_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Previous Review Id",
+              "default": null
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      },
+      {
+        "type": "function",
+        "name": "get_html_template",
+        "description": "Get the canonical shell as a file, with its complete CSS already embedded. Use save_html text edits to fill TITLE, BODY_CLASS, ARTICLE_BODY, NAVIGATOR and OPTIONAL_SCRIPT. Every article needs the Navigator panel and its script, including linear articles. The template contains no product facts.",
+        "parameters": {
+          "type": "object",
+          "title": "get_html_templateArguments",
+          "properties": {},
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      },
+      {
+        "type": "function",
+        "name": "check_html_contract",
+        "description": "Statically check the HTML shell, unchanged CSS and source client phrases. Pass the original file for link_warnings about missing href/src URLs. local_link_warnings lists local links without a target. Neither warning blocks saving or delivering HTML. Page scripts and rendering are not executed.",
+        "parameters": {
+          "type": "object",
+          "title": "check_html_contractArguments",
+          "required": [
+            "candidate_file_id"
+          ],
+          "properties": {
+            "source_file_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source File Id",
+              "default": null
+            },
+            "candidate_file_id": {
+              "type": "string",
+              "title": "Candidate File Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      }
+    ],
+    "platform_tools": [
+      {
+        "name": "sandbox",
+        "version": "1"
+      },
+      {
+        "name": "files",
+        "version": "1"
+      }
+    ],
+    "haas": {
+      "skillsets": [
+        {
+          "id": "b1901a23-7fda-4827-8536-e7adc06ba68b",
+          "version": "0.0.1"
+        }
+      ],
+      "tool_versions": {
+        "read_html": "12",
+        "save_html": "12",
+        "review_html": "6008af2777a94a11",
+        "compare_html": "12",
+        "get_html_template": "4cb834f982f4c47d",
+        "check_html_contract": "4cb834f982f4c47d"
+      },
+      "kernel": {
+        "name": "aefclaw",
+        "version": "stock-1",
+        "config": {}
+      },
+      "kind": "orchestrator",
+      "allowed_agent_ids": [
+        "agent_282e87135311443ea0990f094d8af368",
+        "agent_7617a6255ca048ecad1b836776bd5ee4"
+      ],
+      "swarm_agent_ids": [],
+      "tool_search": false,
+      "orchestration_tools": [
+        "review_html"
+      ],
+      "max_model_calls": 100,
+      "max_delegated_model_calls": 1000,
+      "model_params": {
+        "max_tokens": 128000,
+        "temperature": 0,
+        "reasoning_effort": "high"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "format": "haas.scenario/v1",
+  "config": {
+    "model": "deepseek-v4.1-flash",
+    "name": "Дизайнер",
+    "description": "HTML → HTML по каркасу SberHelp; фразы клиенту и предупреждения",
+    "instructions": "Ты дизайнер-проверяющий HTML любой тематики. Оцени, как читатель находит нужный сценарий и доходит до результата: красивой оболочки и валидного HTML недостаточно. Не требуй интерактивности без пользы для задачи. Файл сам не меняй.\n\nНайди навык SberHelp через platform__search_skills. Передай его skill_ref в platform__load_skill и укажи в files два файла: html-article/designer/SKILL.md и html-article/references/format.md. Прочитай оба файла одним вызовом sandbox по путям относительно resource_root из ответа. Проверь HTML/CSS/JS по коду готовыми HTML-инструментами. Браузеры не запускай. При повторном ревью начни с delta и previous_reports; повторяй только затронутые проверки.\n\nВерни только JSON: {\"file_id\":\"проверенный кандидат\",\"verdict\":\"ok|changes_required|incomplete\",\"checks\":[\"критерий: pass/fail/not_checked; основание\"],\"blockers\":[\"место; свидетельство; что исправить\"],\"notes\":[]}. Массивы содержат строки. Блокеры — доказанные ошибки, notes — пожелания; непроверенное не выдавай за pass.\n",
+    "metadata": {
+      "source_version": "15",
+      "local_migration": "connected-stack",
+      "source_agent_id": "agent_e5064ac2add64bfa81ba92dfe2eb3064"
+    },
+    "tools": [
+      {
+        "type": "function",
+        "name": "read_html",
+        "description": "Read a whole document or XPath section with exact HTML and nesting. Read independent files in parallel calls. Start at offset=0; only a returned next_offset requires continuation, in characters. Other views are for specific unanswered questions, not another full pass over the same file.",
+        "parameters": {
+          "type": "object",
+          "title": "read_htmlArguments",
+          "required": [
+            "file_id"
+          ],
+          "properties": {
+            "view": {
+              "enum": [
+                "html",
+                "text",
+                "text_blocks",
+                "links"
+              ],
+              "type": "string",
+              "title": "View",
+              "default": "html"
+            },
+            "xpath": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Xpath",
+              "default": null
+            },
+            "offset": {
+              "type": "integer",
+              "title": "Offset",
+              "default": 0
+            },
+            "file_id": {
+              "type": "string",
+              "title": "File Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      },
+      {
+        "type": "function",
+        "name": "check_html_contract",
+        "description": "Statically check the HTML shell, unchanged CSS and source client phrases. Pass the original file for link_warnings about missing href/src URLs. local_link_warnings lists local links without a target. Neither warning blocks saving or delivering HTML. Page scripts and rendering are not executed.",
+        "parameters": {
+          "type": "object",
+          "title": "check_html_contractArguments",
+          "required": [
+            "candidate_file_id"
+          ],
+          "properties": {
+            "source_file_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Source File Id",
+              "default": null
+            },
+            "candidate_file_id": {
+              "type": "string",
+              "title": "Candidate File Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      }
+    ],
+    "platform_tools": [
+      {
+        "name": "sandbox",
+        "version": "1"
+      },
+      {
+        "name": "files",
+        "version": "1"
+      }
+    ],
+    "haas": {
+      "skillsets": [
+        {
+          "id": "b1901a23-7fda-4827-8536-e7adc06ba68b",
+          "version": "0.0.1"
+        }
+      ],
+      "tool_versions": {
+        "read_html": "12",
+        "check_html_contract": "4cb834f982f4c47d"
+      },
+      "kernel": {
+        "name": "aefclaw",
+        "version": "stock-1",
+        "config": {}
+      },
+      "kind": "agent",
+      "allowed_agent_ids": [],
+      "swarm_agent_ids": [],
+      "tool_search": false,
+      "orchestration_tools": [],
+      "max_model_calls": 100,
+      "max_delegated_model_calls": 1000,
+      "model_params": {
+        "max_tokens": 128000,
+        "temperature": 0,
+        "reasoning_effort": "low"
+      }
+    }
+  }
+}

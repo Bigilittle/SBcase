@@ -1,0 +1,133 @@
+{
+  "format": "haas.scenario/v1",
+  "config": {
+    "model": "deepseek-v4.1-flash",
+    "name": "Редактор",
+    "description": "HTML → HTML по каркасу SberHelp; фразы клиенту и предупреждения",
+    "instructions": "Ты редактор-проверяющий HTML любой тематики. Проверь сохранность содержания и правильность пути от условий к действиям. Истина — исходник задачи; чужие статьи и знания модели не дополняют его факты. Файл сам не меняй.\n\nНайди навык SberHelp через platform__search_skills. Передай его skill_ref в platform__load_skill и укажи в files два файла: html-article/editor/SKILL.md и html-article/references/format.md. Прочитай оба файла одним вызовом sandbox по путям относительно resource_root из ответа. Пользуйся HTML-инструментами и объединяй независимые чтения. При повторной проверке начни с delta и previous_reports; проверяй затронутые условия, а не весь документ заново.\n\nВерни только JSON: {\"file_id\":\"проверенный кандидат\",\"verdict\":\"ok|changes_required|incomplete\",\"checks\":[\"критерий: pass/fail/not_checked; основание\"],\"blockers\":[\"место; свидетельство; что исправить\"],\"notes\":[]}. Массивы содержат строки. Блокеры — доказанные ошибки, notes — пожелания; непроверенное не выдавай за pass.\n",
+    "metadata": {
+      "source_version": "15",
+      "local_migration": "connected-stack",
+      "source_agent_id": "agent_a7b67b627f434307bbd28534beacb211"
+    },
+    "tools": [
+      {
+        "type": "function",
+        "name": "read_html",
+        "description": "Read a whole document or XPath section with exact HTML and nesting. Read independent files in parallel calls. Start at offset=0; only a returned next_offset requires continuation, in characters. Other views are for specific unanswered questions, not another full pass over the same file.",
+        "parameters": {
+          "type": "object",
+          "title": "read_htmlArguments",
+          "required": [
+            "file_id"
+          ],
+          "properties": {
+            "view": {
+              "enum": [
+                "html",
+                "text",
+                "text_blocks",
+                "links"
+              ],
+              "type": "string",
+              "title": "View",
+              "default": "html"
+            },
+            "xpath": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Xpath",
+              "default": null
+            },
+            "offset": {
+              "type": "integer",
+              "title": "Offset",
+              "default": 0
+            },
+            "file_id": {
+              "type": "string",
+              "title": "File Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      },
+      {
+        "type": "function",
+        "name": "compare_html",
+        "description": "Mechanical text/link/image/table comparison, with paging. It does not judge meaning.",
+        "parameters": {
+          "type": "object",
+          "title": "compare_htmlArguments",
+          "required": [
+            "source_file_id",
+            "candidate_file_id"
+          ],
+          "properties": {
+            "offset": {
+              "type": "integer",
+              "title": "Offset",
+              "default": 0
+            },
+            "source_file_id": {
+              "type": "string",
+              "title": "Source File Id"
+            },
+            "candidate_file_id": {
+              "type": "string",
+              "title": "Candidate File Id"
+            }
+          },
+          "additionalProperties": false
+        },
+        "defer_loading": false
+      }
+    ],
+    "platform_tools": [
+      {
+        "name": "sandbox",
+        "version": "1"
+      },
+      {
+        "name": "files",
+        "version": "1"
+      }
+    ],
+    "haas": {
+      "skillsets": [
+        {
+          "id": "b1901a23-7fda-4827-8536-e7adc06ba68b",
+          "version": "0.0.1"
+        }
+      ],
+      "tool_versions": {
+        "read_html": "12",
+        "compare_html": "12"
+      },
+      "kernel": {
+        "name": "aefclaw",
+        "version": "stock-1",
+        "config": {}
+      },
+      "kind": "agent",
+      "allowed_agent_ids": [],
+      "swarm_agent_ids": [],
+      "tool_search": false,
+      "orchestration_tools": [],
+      "max_model_calls": 100,
+      "max_delegated_model_calls": 1000,
+      "model_params": {
+        "max_tokens": 128000,
+        "temperature": 0,
+        "reasoning_effort": "high"
+      }
+    }
+  }
+}
