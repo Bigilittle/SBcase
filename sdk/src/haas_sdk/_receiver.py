@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Self
 
 from ._client import AsyncHaaS, delay
-from ._errors import APIConnectionError, APIStatusError, ProtocolError
+from ._errors import RETRYABLE_HTTP, APIConnectionError, APIStatusError, ProtocolError
 from ._resources import identifier, session_path
 from ._store import ReceiptStore
 from ._tools import Tool
@@ -114,7 +114,7 @@ class Receiver:
                     self._worker.start(call, record["result"])
             for session_id, binding in self._bindings.items():
                 if binding.get("enabled", True):
-                    self._connect(session_id)
+                    self._connect(session_id, restoring=True)
             return self
         except BaseException:
             await self.aclose()
@@ -143,23 +143,27 @@ class Receiver:
             if declaration.name == "ask_user" or declaration.name.startswith("platform__"):
                 continue
             version = root.haas.tool_versions.get(declaration.name, "1")
-            handler = self._tools.get((declaration.name, version))
-            if handler is None:
-                raise ValueError(
-                    f"Нет реализации закреплённой функции {declaration.name}@{version}"
-                )
-            if handler._schema_mismatch(declaration.parameters):
-                raise _CallbackSchemaMismatch(
-                    f"Аргументы закреплённой функции {declaration.name}@{version} "
-                    "несовместимы с обработчиком"
-                )
             tools[declaration.name] = {"version": version, "parameters": declaration.parameters}
+        self._check_handlers(tools)
         # После рестарта принятая, но ещё не выполненная попытка использует
         # ту же декларацию. Готовый результат не зависит от текущего handler.
         return {
             "agent_versions": {**session.haas.agent_versions, root.id: root.version},
             "root_agent": {"id": root.id, "tools": tools},
         }
+
+    def _check_handlers(self, declarations: dict[str, Any]) -> None:
+        for name, declaration in declarations.items():
+            version = declaration["version"]
+            handler = self._tools.get((name, version))
+            if handler is None:
+                raise _CallbackSchemaMismatch(
+                    f"Нет реализации закреплённой функции {name}@{version}"
+                )
+            if handler._schema_mismatch(declaration["parameters"]):
+                raise _CallbackSchemaMismatch(
+                    f"Аргументы закреплённой функции {name}@{version} несовместимы с обработчиком"
+                )
 
     def _callback_schema_mismatch(self, call: Delivery, pin: dict[str, Any]) -> bool:
         root = pin.get("root_agent")
@@ -179,7 +183,7 @@ class Receiver:
         """Отдельный постоянный ключ для пары получатель/сессия."""
         return hmac.new(self._token.encode(), session_id.encode(), "sha256").hexdigest()
 
-    def _connect(self, session_id: str) -> asyncio.Future[None]:
+    def _connect(self, session_id: str, *, restoring: bool = False) -> asyncio.Future[None]:
         task = self._streams.get(session_id)
         if task is None or task.done():
             ready: asyncio.Future[None] = asyncio.get_running_loop().create_future()
@@ -188,13 +192,24 @@ class Receiver:
             self._stream_errors.pop(session_id, None)
             self._ready[session_id] = ready
             self._streams[session_id] = asyncio.create_task(
-                self._listen(session_id, ready), name=f"haas:sse:{session_id}"
+                self._listen(session_id, ready, restoring=restoring), name=f"haas:sse:{session_id}"
             )
         return self._ready[session_id]
 
-    async def _listen(self, session_id: str, ready: asyncio.Future[None]) -> None:
+    async def _listen(
+        self, session_id: str, ready: asyncio.Future[None], *, restoring: bool
+    ) -> None:
         assert self._worker is not None
         try:
+            binding = self._bindings[session_id]
+            if "root_agent" in binding:
+                self._check_handlers(binding["root_agent"]["tools"])
+            else:
+                # Ранние версии сохраняли только номера версий агентов.
+                pin = await self._pin(session_id)
+                binding = {**self._bindings[session_id], **pin}
+                self._bindings[session_id] = binding
+                await self._worker.io(self._store.bind, session_id, binding)
             attempt = 0
             while not self._closed:
                 try:
@@ -205,6 +220,7 @@ class Receiver:
                             receiver_id=self.receiver_id,
                             token=self._session_token(session_id),
                             ready=ready,
+                            restoring=restoring,
                         )
                     ) as frames:
                         async for frame in frames:
@@ -213,17 +229,7 @@ class Receiver:
                             attempt = 0
                     return
                 except APIStatusError as error:
-                    # При обрыве сервер ещё может удерживать аренду прежнего соединения.
-                    # При первом attach такой конфликт означает другого живого исполнителя.
-                    if not ready.done() or error.status_code not in {
-                        408,
-                        409,
-                        429,
-                        500,
-                        502,
-                        503,
-                        504,
-                    }:
+                    if not ready.done() or error.status_code not in RETRYABLE_HTTP | {409}:
                         raise
                 except APIConnectionError:
                     pass

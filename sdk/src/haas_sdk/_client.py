@@ -96,6 +96,7 @@ class AsyncHaaS:
         timeout: float = 30.0,
         max_retries: int = 2,
         http_client: httpx.AsyncClient | None = None,
+        stream_http_client: httpx.AsyncClient | None = None,
     ) -> None:
         from ._agents import AsyncAgents
         from ._management import Management
@@ -108,10 +109,13 @@ class AsyncHaaS:
             workspace_id if workspace_id is not None else os.getenv("HAAS_WORKSPACE_ID")
         )
         self.timeout, self.max_retries = timeout, max_retries
+        if http_client is not None and stream_http_client is http_client:
+            raise ValueError("Для HTTP и SSE нужны клиенты с разными пулами соединений")
         self._owns_http = http_client is None
+        self._owns_stream_http = stream_http_client is None
         self._http = http_client or httpx.AsyncClient()
         # Долгая подписка не занимает соединение, нужное для heartbeat и результата.
-        self._stream_http = http_client or httpx.AsyncClient(
+        self._stream_http = stream_http_client or httpx.AsyncClient(
             limits=httpx.Limits(max_connections=None)
         )
         self._closed = False
@@ -155,6 +159,7 @@ class AsyncHaaS:
         self._closed = True
         if self._owns_http:
             await self._http.aclose()
+        if self._owns_stream_http:
             await self._stream_http.aclose()
 
     async def health(self) -> dict[str, Any]:
@@ -266,6 +271,7 @@ class HaaS:
         timeout: float = 30.0,
         max_retries: int = 2,
         http_client: httpx.Client | None = None,
+        stream_http_client: httpx.Client | None = None,
     ) -> None:
         from ._agents import Agents
         from ._management import Management
@@ -278,10 +284,15 @@ class HaaS:
             workspace_id if workspace_id is not None else os.getenv("HAAS_WORKSPACE_ID")
         )
         self.timeout, self.max_retries = timeout, max_retries
+        if http_client is not None and stream_http_client is http_client:
+            raise ValueError("Для HTTP и SSE нужны клиенты с разными пулами соединений")
         self._owns_http = http_client is None
+        self._owns_stream_http = stream_http_client is None
         self._http = http_client or httpx.Client()
         # Долгая подписка не занимает соединение, нужное для heartbeat и результата.
-        self._stream_http = http_client or httpx.Client(limits=httpx.Limits(max_connections=None))
+        self._stream_http = stream_http_client or httpx.Client(
+            limits=httpx.Limits(max_connections=None)
+        )
         self._closed = False
         self.management = Management(self._management_json)
         self.agents = Agents(self)
@@ -300,6 +311,7 @@ class HaaS:
         self._closed = True
         if self._owns_http:
             self._http.close()
+        if self._owns_stream_http:
             self._stream_http.close()
 
     def health(self) -> dict[str, Any]:

@@ -144,6 +144,7 @@ class AsyncEvents:
         receiver_id: str | None = None,
         token: str | None = None,
         ready: asyncio.Future[None] | None = None,
+        restoring: bool = False,
     ) -> AsyncGenerator[Frame, None]:
         path = self.client.base_url + "/" + session_path(session_id) + "/events"
         attempt = 0
@@ -173,7 +174,9 @@ class AsyncEvents:
                             yield frame
             except APIStatusError as error:
                 # Оборванное соединение исполнителя может ещё удерживать серверную аренду.
-                occupied = error.status_code == 409 and ready is not None and ready.done()
+                occupied = (
+                    error.status_code == 409 and ready is not None and (restoring or ready.done())
+                )
                 if not occupied and error.status_code not in RETRYABLE_HTTP:
                     raise
             except httpx.TransportError:
