@@ -1,0 +1,157 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Как вернуть разговор из переносимого снимка" id="session-recovery">
+    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="960" pageHeight="932" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="Как вернуть разговор из переносимого снимка" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=23;fontColor=#222222;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="9" y="8" width="940" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="Хранилище приложения" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f4f4f3;strokeColor=#90908d;fontFamily=Arial;fontSize=16;fontColor=#222222;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="28" y="52" width="264" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" edge="1" style="strokeColor=#b0b0ad;strokeWidth=1.25;dashed=1;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="91" as="sourcePoint" />
+            <mxPoint x="160" y="917" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5" parent="1" value="Приложение" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f4f4f3;strokeColor=#90908d;fontFamily=Arial;fontSize=16;fontColor=#222222;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="348" y="52" width="264" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" edge="1" style="strokeColor=#b0b0ad;strokeWidth=1.25;dashed=1;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="91" as="sourcePoint" />
+            <mxPoint x="480" y="917" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" parent="1" value="HaaS" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f4f4f3;strokeColor=#90908d;fontFamily=Arial;fontSize=16;fontColor=#222222;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="668" y="52" width="264" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" edge="1" style="strokeColor=#b0b0ad;strokeWidth=1.25;dashed=1;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="91" as="sourcePoint" />
+            <mxPoint x="800" y="917" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" parent="1" value="Сохранение – пока сессия доступна и хернес поддерживает перенос" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#353535;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="14" y="105" width="932" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" value="GET …/sessions/{id}/snapshot" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="147" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="178" as="sourcePoint" />
+            <mxPoint x="800" y="178" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" parent="1" value="200 – подписанный JSON" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#535353;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="204" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" edge="1" style="strokeColor=#535353;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="235" as="sourcePoint" />
+            <mxPoint x="480" y="235" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="14" parent="1" value="Сохранить снимок и связь с диалогом" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="166" y="261" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="292" as="sourcePoint" />
+            <mxPoint x="160" y="292" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" parent="1" value="Когда пользователю снова нужен диалог" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#353535;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="14" y="317" width="932" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" value="Запросить снимок диалога" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="166" y="359" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="390" as="sourcePoint" />
+            <mxPoint x="160" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" value="Сохранённый JSON" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#535353;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="166" y="416" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" edge="1" style="strokeColor=#535353;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="447" as="sourcePoint" />
+            <mxPoint x="480" y="447" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" parent="1" value="POST …/sessions/restore" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="473" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="504" as="sourcePoint" />
+            <mxPoint x="800" y="504" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" parent="1" value="201 – новый session_id и id_map" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#535353;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="530" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" edge="1" style="strokeColor=#535353;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="561" as="sourcePoint" />
+            <mxPoint x="480" y="561" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="25" parent="1" value="Сохранить новые ID для этого диалога" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="166" y="587" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="618" as="sourcePoint" />
+            <mxPoint x="160" y="618" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="27" parent="1" value="Продолжение с сохранённой точки" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#353535;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="14" y="643" width="932" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" value="Прочитать состояние новой сессии" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="685" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="716" as="sourcePoint" />
+            <mxPoint x="800" y="716" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" parent="1" value="Открыть её поток событий" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="742" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="773" as="sourcePoint" />
+            <mxPoint x="800" y="773" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" parent="1" value="Текущее ожидание или новые события" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#535353;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="799" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" edge="1" style="strokeColor=#535353;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="830" as="sourcePoint" />
+            <mxPoint x="480" y="830" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" parent="1" value="Для новой реплики: POST …/events" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="856" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="887" as="sourcePoint" />
+            <mxPoint x="800" y="887" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

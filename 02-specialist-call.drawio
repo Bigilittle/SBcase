@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Как координатор получает ответ специалиста" id="specialist-call">
+    <mxGraphModel grid="0" page="1" pageScale="1" pageWidth="960" pageHeight="704" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" value="Как координатор получает ответ специалиста" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=23;fontColor=#222222;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="9" y="8" width="940" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" value="Координатор в HaaS" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f4f4f3;strokeColor=#90908d;fontFamily=Arial;fontSize=16;fontColor=#222222;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="28" y="52" width="264" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" edge="1" style="strokeColor=#b0b0ad;strokeWidth=1.25;dashed=1;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="91" as="sourcePoint" />
+            <mxPoint x="160" y="689" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5" parent="1" value="Приложение" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f4f4f3;strokeColor=#90908d;fontFamily=Arial;fontSize=16;fontColor=#222222;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="348" y="52" width="264" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" edge="1" style="strokeColor=#b0b0ad;strokeWidth=1.25;dashed=1;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="91" as="sourcePoint" />
+            <mxPoint x="480" y="689" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" parent="1" value="Специалист в HaaS" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#f4f4f3;strokeColor=#90908d;fontFamily=Arial;fontSize=16;fontColor=#222222;fontStyle=1;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="668" y="52" width="264" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" edge="1" style="strokeColor=#b0b0ad;strokeWidth=1.25;dashed=1;endArrow=none;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="91" as="sourcePoint" />
+            <mxPoint x="800" y="689" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9" parent="1" value="Вызов функции оркестрации" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#353535;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="14" y="105" width="932" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" value="Вызвать клиентскую функцию" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="166" y="147" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="160" y="178" as="sourcePoint" />
+            <mxPoint x="480" y="178" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" parent="1" value="Приложение передаёт задание специалисту" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#353535;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="14" y="203" width="932" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" value="Подключить – POST …/participants" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="245" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="276" as="sourcePoint" />
+            <mxPoint x="800" y="276" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" parent="1" value="ID участника" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#535353;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="302" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" edge="1" style="strokeColor=#535353;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="333" as="sourcePoint" />
+            <mxPoint x="480" y="333" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" parent="1" value="Отправить задание – POST …/events" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="359" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="390" as="sourcePoint" />
+            <mxPoint x="800" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" parent="1" value="ID хода в X-HAAS-Turn-ID" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#535353;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="416" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" edge="1" style="strokeColor=#535353;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="447" as="sourcePoint" />
+            <mxPoint x="480" y="447" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="21" parent="1" value="Приложение возвращает результат координатору" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#353535;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;">
+          <mxGeometry x="14" y="472" width="932" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" value="GET …/turns/{turn_id}/items" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="514" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="545" as="sourcePoint" />
+            <mxPoint x="800" y="545" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" parent="1" value="Ответ специалиста" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#535353;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="486" y="571" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" edge="1" style="strokeColor=#535353;strokeWidth=1.25;dashed=1;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="602" as="sourcePoint" />
+            <mxPoint x="480" y="602" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" parent="1" value="POST …/calls/{call_id}/result" vertex="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=15;fontColor=#383838;fontStyle=0;align=center;verticalAlign=middle;spacingLeft=0;">
+          <mxGeometry x="166" y="628" width="308" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" edge="1" style="strokeColor=#383838;strokeWidth=1.25;dashed=0;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="659" as="sourcePoint" />
+            <mxPoint x="160" y="659" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
